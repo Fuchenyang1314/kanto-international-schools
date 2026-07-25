@@ -478,6 +478,20 @@
 
   .modal-body { overflow-y: auto; padding: 20px 24px 26px; }
 
+  .modal-website-btn {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--paper);
+    background: var(--indigo);
+    border-radius: 7px;
+    padding: 8px 14px;
+    text-decoration: none;
+    margin-bottom: 16px;
+  }
+  .modal-website-btn:hover { opacity: 0.9; }
+  .modal-website-btn:focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; }
+
   .modal-quickstats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
@@ -698,6 +712,8 @@
     },
     popNone: { zh: "暂无第三方评价数据", ja: "第三者評価データなし", en: "No review data available" },
     clickHint: { zh: "点击学校名称查看详情", ja: "学校名をクリックすると詳細を表示", en: "Click a school name for full details" },
+    websiteLabel: { zh: "官网", ja: "公式サイト", en: "Official site" },
+    websiteBtn: { zh: "访问学校官网 ↗", ja: "公式サイトを開く ↗", en: "Visit official website ↗" },
     modal: {
       overview: { zh: "概览", ja: "概要", en: "Overview" },
       founded: { zh: "创立年份", ja: "創立年", en: "Founded" },
@@ -739,6 +755,7 @@
   var SCHOOLS = [
     {
       id: "asij", foundedYear: 1902, region: "tokyotama",
+      website: "https://www.asij.ac.jp/",
       curricula: ["american"],
       enrollment: 1731, nationalities: 50, reviewRating: 5.0, reviewCount: 5,
       admissions: {
@@ -766,6 +783,7 @@
     },
     {
       id: "bst", foundedYear: 1989, region: "tokyo23",
+      website: "https://www.bst.ac.jp/",
       curricula: ["british", "ib"],
       enrollment: 1300, nationalities: 65, reviewRating: 4.3, reviewCount: 4,
       admissions: {
@@ -796,6 +814,7 @@
     },
     {
       id: "yis", foundedYear: 1924, region: "kanagawa",
+      website: "https://yis.ac.jp/",
       curricula: ["ib"],
       enrollment: null, nationalities: null, reviewRating: 5.0, reviewCount: 3,
       admissions: {
@@ -822,6 +841,7 @@
     },
     {
       id: "nishimachi", foundedYear: 1949, region: "tokyo23",
+      website: "https://www.nishimachi.ac.jp/",
       curricula: ["american"],
       enrollment: 480, nationalities: null, reviewRating: 3.6, reviewCount: 5,
       tags: [{ cls: "tag-american", zh: "美式 · 双语", ja: "アメリカ式・バイリンガル", en: "American · Bilingual" }],
@@ -836,6 +856,7 @@
     },
     {
       id: "aoba", foundedYear: 1976, region: "tokyo23",
+      website: "https://japaninternationalschool.com/",
       curricula: ["ib", "british"],
       enrollment: 700, nationalities: 30, reviewRating: null, reviewCount: null,
       tags: [
@@ -853,6 +874,7 @@
     },
     {
       id: "stmarys", foundedYear: 1954, region: "tokyo23",
+      website: "https://www.smis.ac.jp/",
       curricula: ["american"],
       enrollment: 1000, nationalities: 60, reviewRating: 4.8, reviewCount: 4,
       tags: [{ cls: "tag-american", zh: "美式 · 天主教", ja: "アメリカ式・カトリック", en: "American · Catholic" }],
@@ -866,6 +888,7 @@
     },
     {
       id: "kist", foundedYear: 2006, region: "tokyo23",
+      website: "https://www.kist.ed.jp/",
       curricula: ["ib"],
       enrollment: 670, nationalities: 40, reviewRating: null, reviewCount: null,
       admissions: {
@@ -892,6 +915,7 @@
     },
     {
       id: "saintmaur", foundedYear: 1872, region: "kanagawa",
+      website: "https://www.stmaur.ac.jp/",
       curricula: ["ib", "other"],
       enrollment: 470, nationalities: null, reviewRating: 4.8, reviewCount: 5,
       tags: [
@@ -908,6 +932,7 @@
     },
     {
       id: "seisen", foundedYear: 1962, region: "tokyo23",
+      website: "https://www.seisen.com/",
       curricula: ["ib"],
       enrollment: 700, nationalities: null, reviewRating: 4.8, reviewCount: 5,
       admissions: {
@@ -934,6 +959,7 @@
     },
     {
       id: "giis", foundedYear: 2006, region: "tokyo23",
+      website: "https://globalindianschool.org/jp/tokyo/",
       curricula: ["other", "ib"],
       enrollment: null, nationalities: null, reviewRating: 4.6, reviewCount: 19,
       tags: [
@@ -951,6 +977,7 @@
     },
     {
       id: "tis", foundedYear: 2000, region: "tokyo23",
+      website: "https://tokyois.com/",
       curricula: ["ib"],
       enrollment: 460, nationalities: 70, reviewRating: null, reviewCount: null,
       tags: [{ cls: "tag-ib", zh: "IB", ja: "IB", en: "IB" }],
@@ -965,6 +992,7 @@
     },
     {
       id: "tokyowest", foundedYear: 2010, region: "tokyotama",
+      website: "https://www.tokyowest.jp/",
       curricula: ["ib"],
       enrollment: null, nationalities: null, reviewRating: null, reviewCount: null,
       tags: [{ cls: "tag-ib", zh: "IB", ja: "IB", en: "IB" }],
@@ -978,6 +1006,7 @@
     },
     {
       id: "columbia", foundedYear: 1988, region: "saitama",
+      website: "https://www.columbia-ca.co.jp/",
       curricula: ["other"],
       enrollment: 270, nationalities: 21, reviewRating: 4.8, reviewCount: 4,
       tags: [{ cls: "tag-other", zh: "安大略(加拿大)", ja: "オンタリオ州(カナダ)", en: "Ontario, Canada" }],
@@ -1151,7 +1180,8 @@
       return "<tr>" +
         '<td class="school-cell">' +
           '<div class="school-name-row"><button class="school-link" data-detail="' + s.id + '">' + SCHOOL_NAMES[s.id] + '</button>' +
-          '<button class="speak-btn" data-speak="' + s.id + '" aria-label="' + t(UI.speakLabel) + '"' + speakAttr + '>🔊</button></div>' +
+          '<button class="speak-btn" data-speak="' + s.id + '" aria-label="' + t(UI.speakLabel) + '"' + speakAttr + '>🔊</button>' +
+          '<a class="speak-btn" href="' + s.website + '" target="_blank" rel="noopener noreferrer" title="' + t(UI.websiteLabel) + '">🔗</a></div>' +
         "</td>" +
         "<td><span class=\"area-region\">" + s.area[state.lang] + "</span></td>" +
         "<td>" + tagsHtml + "</td>" +
@@ -1474,7 +1504,10 @@
         '<p class="parents-text">' + adm.parents[state.lang] + '</p>' +
       '</div>';
 
+    var websiteBtn = '<a class="modal-website-btn" href="' + school.website + '" target="_blank" rel="noopener noreferrer">' + t(UI.websiteBtn) + '</a>';
+
     modalBody.innerHTML =
+      websiteBtn +
       qs +
       '<div class="modal-section"><h3>' + t(UI.modal.features) + '</h3>' + featHtml + '</div>' +
       scaleHtml +
